@@ -1,128 +1,151 @@
-# Docsify
+<div align="center">
 
-Docsify is a privacy-first toolkit built for everyday PDF and document workflows without ever sending your files to the cloud. All processing happens directly in your browser — no accounts, no backend, and no uploads.
+<a href="https://docsify-app.netlify.app/">
+  <img src="docs/banner.svg" alt="Docsify: merge, scan, sign and convert. Your files stay on your device." width="100%">
+</a>
 
-## Included Tools (14)
+<br><br>
 
-- **Pages:** Merge PDFs, Split PDF, Organize PDF, Page numbers, Watermark PDF
-- **Convert:** Images to PDF, PDF to images, Word to PDF, PDF to Word, Compress scan
-- **Capture & protect:** Document scanner, Sign PDF, Sanitize PDF, Redact & Blackout
+[![Live demo](https://img.shields.io/badge/Live_demo-open-a3e635?style=for-the-badge&logo=netlify&logoColor=black)](https://docsify-app.netlify.app/)
+![Tools](https://img.shields.io/badge/Tools-14-000000?style=for-the-badge)
+![Uploads](https://img.shields.io/badge/File_uploads-none-000000?style=for-the-badge)
 
-## Project Structure
+**14 PDF and document tools that run entirely in your browser.**<br>
+No account, no backend, no file uploads.
 
-```text
-.
-├── index.html                  # App entry HTML
-├── package.json                # Dependencies, scripts, Node engine (>=22.13)
-├── package-lock.json           # Locked dependency tree
-├── vite.config.js              # Vite build & ES worker configuration
-├── vercel.json                 # Vercel deploy config, SPA rewrite, headers
-├── netlify.toml                # Netlify deploy config, SPA redirect, headers
-├── .nvmrc                      # Node 22 version pin
-├── .gitignore                  # Ignores node_modules, dist, .originkit, .env
-├── public/
-│   └── favicon.svg             # App icon
-├── src/
-│   ├── main.js                 # App shell, tool views, state & event wiring
-│   ├── style.css               # Design tokens (light/pitch-black dark), layout
-│   ├── components/
-│   │   ├── legal.js            # Privacy policy, terms, about dialogs
-│   │   └── originkit/ui/       # Downloaded Originkit UI components
-│   ├── config/
-│   │   ├── icons.js            # Icon definitions (lucide-static)
-│   │   ├── limits.js           # File, size, and page caps
-│   │   └── tools.js            # Tool metadata, routes, copy & FAQs
-│   ├── core/
-│   │   ├── worker.js           # Background Web Worker for pdf-lib jobs
-│   │   ├── pdf-ops.js          # Merge, split, organize helpers
-│   │   ├── pdf-renderer.js     # pdfjs-dist rendering & worker setup
-│   │   ├── pdf-images.js       # PDF-to-image export helpers
-│   │   ├── convert.js          # Images/text to PDF helpers
-│   │   ├── docx-reader.js      # .docx XML text extractor
-│   │   ├── word.js             # PDF text to .docx builder
-│   │   ├── stamp.js            # Watermark & page number stamping
-│   │   ├── protect.js          # Sign & sanitize PDF helpers
-│   │   ├── redact.js           # Pixel-burned top-band redaction
-│   │   ├── scan-geometry.js    # Perspective homography & corner math
-│   │   └── zip.js              # ZIP packaging (JSZip)
-│   ├── features/
-│   │   ├── camera.js           # Live camera capture with fallbacks
-│   │   ├── delivery.js         # File save/download/share & workflow chaining
-│   │   ├── page-picker.js      # Reorder/rotate/delete page grid with undo
-│   │   ├── scan.js             # Scanner workflow controller
-│   │   └── scan-editor.js      # Interactive 4-corner crop editor
-│   ├── islands/
-│   │   ├── mount.jsx           # React 19 island mounts
-│   │   ├── islands.css         # Island wrapper styles
-│   │   ├── BrandWordmark.jsx   # PixelDrift "Docsify" wordmark
-│   │   ├── ThemeSwitch.jsx     # Neutral frosted-glass theme switcher
-│   │   ├── ToolDustCarousel.jsx# DustCarousel tool selector (14 cards)
-│   │   ├── VelourActionButton.jsx # VelourBolster primary/secondary buttons
-│   │   ├── FormatToggle.jsx    # Animated image format segmented toggle
-│   │   ├── ClearButton.jsx     # Clear queue button with 8s undo fuse
-│   │   └── ProgressRing.jsx    # Job progress indicator
-│   └── utils/
-│       ├── filenames.js        # Safe filename sanitization
-│       ├── ranges.js           # Page range parser
-│       ├── rate-limit.js       # Client-side action throttle
-│       ├── router.js           # Hash/path tool routing
-│       └── theme.js            # Light/dark/system theme persistence
-└── tests/                      # Node built-in unit tests
+[Demo](#see-it-in-action) · [Tools](#tools) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Deploy](#deploy) · [Limits](#limits)
+
+<br>
+
+<img src="docs/preview.jpg" alt="Docsify dark-mode workspace showing the Merge PDFs tool and DustCarousel" width="100%" id="see-it-in-action">
+
+</div>
+
+## Why Docsify
+
+- 🔒 **Private by design.** Documents are processed on your device and never sent to a server.
+- ⚡ **Stays responsive.** PDF page operations run in a Web Worker, with progress and cancel.
+- 📷 **Scan with your camera.** Capture pages, drag the corners to fix perspective, then export an A4 PDF.
+- 🔗 **Chain tools.** **Continue with this PDF** sends your result straight into the next tool.
+- ⌨️ **Find tools fast.** Press <kbd>Ctrl</kbd> + <kbd>K</kbd> (<kbd>⌘</kbd> + <kbd>K</kbd> on Mac).
+- 🌗 **Light, dark or system theme.**
+
+## Tools
+
+### 📄 Pages
+
+| Tool | What it does |
+| --- | --- |
+| **Merge PDFs** | Combine documents in any order |
+| **Split PDF** | Extract pages, or save each one separately in a ZIP |
+| **Organize PDF** | Reorder, rotate and remove pages, with undo |
+| **Page numbers** | Number selected pages from any starting value |
+| **Watermark PDF** | Add translucent text to selected pages |
+
+### 🔄 Convert
+
+| Tool | What it does |
+| --- | --- |
+| **Images to PDF** | Turn JPG and PNG files into one PDF |
+| **PDF to images** | Export pages as JPG or PNG in a ZIP |
+| **Word to PDF** | Create a plain-text PDF from a `.docx` file |
+| **PDF to Word** | Export selectable text to an editable `.docx` |
+| **Compress scan** | Shrink scanned PDFs by re-encoding pages as images |
+
+### 🛡️ Capture and protect
+
+| Tool | What it does |
+| --- | --- |
+| **Document scanner** | Camera or photos to a multipage PDF, with optional grayscale |
+| **Sign PDF** | Draw a signature and place it on a page (visual, not cryptographic) |
+| **Sanitize PDF** | Remove document metadata |
+| **Redact & Blackout** | Burn a black band over the top of selected pages |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Your file] --> B{Docsify in your browser}
+    B --> C[Web Worker<br>pdf-lib]
+    B --> D[PDF.js + canvas<br>render and extract]
+    B --> E[docx + JSZip<br>Word and ZIP]
+    C --> F[Save, download or share]
+    D --> F
+    E --> F
+    F -.Continue with this PDF.-> B
 ```
 
-## Architecture
+**Built with** Vite, vanilla JavaScript, React 19 islands, Motion, pdf-lib, PDF.js, docx, JSZip and Originkit UI components.
 
-- **Shell:** Vite + Vanilla JavaScript with focused React 19 + Motion islands (`BrandWordmark`, `ThemeSwitch`, `ToolDustCarousel`, `VelourActionButton`, `FormatToggle`, `ClearButton`, `ProgressRing`).
-- **Processing Worker (`src/core/worker.js`):** Runs `pdf-lib` operations off the main thread with progress updates and cancellation.
-- **Rendering & Extraction (`src/core/pdf-renderer.js`):** Uses `pdfjs-dist` (`isEvalSupported: false`, `useWasm: false`) plus offscreen `<canvas>` for previews, image export, scan compression, text extraction, and pixel-burned redaction.
-- **Scanner:** Live camera capture (`getUserMedia`), homography corner correction, 90° rotation, and optional grayscale conversion.
-- **Delivery:** Safe filenames, `showSaveFilePicker()` when supported, download fallback, share sheet, and **Continue with this PDF** chaining.
+> The interface loads its fonts from Google Fonts. Your documents are not part of those requests.
 
-## Run Locally
+## Run locally
 
-Requires **Node.js 22.13+** and npm.
+You need **Node.js 22** and npm.
 
 ```sh
-npm install
+git clone https://github.com/Vivvekyadav0019/Docsify-app.git
+cd Docsify-app
+npm ci
 npm run dev
 ```
 
-## Scripts
-
-```sh
-npm test       # Run Node unit tests
-npm run build  # Build production bundle into dist/
-npm run preview
-```
+| Command | Purpose |
+| --- | --- |
+| `npm test` | Run the unit tests |
+| `npm run build` | Build for production into `dist/` |
+| `npm run preview` | Preview the production build |
 
 ## Deploy
 
-### GitHub
-Push this folder to a new GitHub repository (for example, `docsify`). `.gitignore` excludes `node_modules/`, `dist/`, `.originkit/`, and `.env*` files.
+No environment variables are needed.
 
-```sh
-git init
-git add .
-git commit -m "Initial commit: Docsify"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
+- **Netlify:** import the repo. [`netlify.toml`](netlify.toml) sets the build command, publish folder, redirects and headers.
+- **Vercel:** import the repo. [`vercel.json`](vercel.json) does the same.
+
+## Project structure
+
+<details>
+<summary>Show folders</summary>
+
+```text
+docs/              README banner and preview screenshot
+src/
+├── main.js        App shell, tool views and events
+├── style.css      Design tokens and layout
+├── config/        Tool metadata, icons and limits
+├── core/          PDF, Word, ZIP, redaction and worker logic
+├── features/      Camera, scanner, page picker and file delivery
+├── islands/       React components
+├── components/    Legal dialogs and Originkit UI
+└── utils/         Filenames, ranges, routing, theme, rate limit
+tests/             Node test runner
 ```
 
-### Vercel
-1. Go to [vercel.com/new](https://vercel.com/new) and import your GitHub repository.
-2. Vercel auto-detects **Vite** using `vercel.json` (`npm run build` → `dist`).
-3. No environment variables are required. Click **Deploy**.
+</details>
 
-### Netlify
-1. Go to [app.netlify.com/start](https://app.netlify.com/start) and import your GitHub repository.
-2. Netlify reads `netlify.toml` (`npm run build` → `dist`, Node `22`).
-3. No environment variables are required. Click **Deploy site**.
+## Limits
 
-## Known Scope Limits
+| Limit | Value |
+| --- | --- |
+| Files per job | 50 |
+| Total size | 100 MB |
+| Pages per job | 500 |
+| PDF to images, Compress scan, Redact | 50 pages |
 
-- Maximum 50 files, 100 MB total, and 500 pages per job (50 pages max for PDF-to-images, Compress scan, and Redact & Blackout).
-- PDF to Word extracts selectable text only (no OCR or layout reconstruction).
-- Word to PDF renders plain text from `.docx` files using Western European (WinAnsi) characters.
-- Watermark PDF and Page numbers support Western European characters on 0°/90°/180°/270° rotated pages.
-- Redact & Blackout covers a fixed top band on selected pages and rebuilds every page as an image.
+- **No OCR.** PDF to Word needs selectable text and does not rebuild the original layout.
+- **Word to PDF** drops formatting and images, and supports Western European characters only. Watermark text has the same character limit.
+- **Compress scan** and **Redact & Blackout** turn pages into images, so selectable text, links, forms and annotations are lost.
+- **Redact & Blackout** covers a fixed top band only. Check the saved file before you share it.
+
+<div align="center">
+
+---
+
+If Docsify saved you some time, consider giving it a ⭐
+
+</div>
+
+---
+
+Original idea by [hb-codes11](https://github.com/hb-codes11).
