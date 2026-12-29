@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.originkit/
+
+# Local env & secrets
+.env
+.env.*
+*.local
+
+# Deploy CLI caches
+.vercel/
+.netlify/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
