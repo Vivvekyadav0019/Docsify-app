@@ -8,15 +8,25 @@
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <title>Docsify — Local PDF &amp; Document Tools</title>
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('docsify-theme') || 'system';
+        var dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.content = dark ? '#000000' : '#edf2fa';
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html, body { margin: 0; background: #edf2fa; }
+    html[data-theme="dark"], html[data-theme="dark"] body { background: #000000; }
+  </style>
 </head>
 <body>
-  <div id="app">
-    <main aria-label="Loading Docsify">
-      <h1>Docsify</h1>
-      <p>Loading your document workspace…</p>
-      <noscript><p>Enable JavaScript to use Docsify.</p></noscript>
-    </main>
-  </div>
+  <div id="app"></div>
+  <noscript><p>Enable JavaScript to use Docsify.</p></noscript>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
