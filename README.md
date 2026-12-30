@@ -13,6 +13,8 @@
 **14 PDF and document tools that run entirely in your browser.**<br>
 No account, no backend, no file uploads.
 
+🚀 Live app: [docsify-app.netlify.app](https://docsify-app.netlify.app)
+
 [Demo](#see-it-in-action) · [Tools](#tools) · [How it works](#how-it-works) · [Run locally](#run-locally) · [Deploy](#deploy) · [Limits](#limits)
 
 <br>
